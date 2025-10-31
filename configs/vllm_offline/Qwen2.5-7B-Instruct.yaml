@@ -1,6 +1,6 @@
 # vLLM Offline Configuration Example (Direct LLM)
 model_provider: "vllm_offline"
-model_name: "/work/hdd/bfjp/huggingface/models/eeyore"
+model_name: "Qwen/Qwen2.5-7B-Instruct"
 
 # vLLM Offline-specific parameters
 tensor_parallel_size: 1  # Number of GPUs for tensor parallelism

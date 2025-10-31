@@ -24,6 +24,10 @@ def _get_provider_classes(model_provider: str):
         from model_provider.openai import OpenAIModel, OpenAIConfig
         return OpenAIConfig, OpenAIModel
 
+    elif model_provider == "google":
+        from model_provider.google import GoogleModel, GoogleConfig
+        return GoogleConfig, GoogleModel
+
     elif model_provider == "vllm_server":
         from model_provider.vllm_server import VLLMServerModel, VLLMServerConfig
         return VLLMServerConfig, VLLMServerModel
@@ -35,7 +39,7 @@ def _get_provider_classes(model_provider: str):
     else:
         raise ValueError(
             f"Invalid model_provider: {model_provider}. "
-            f"Must be one of: openai, vllm_server, vllm_offline"
+            f"Must be one of: openai, google, vllm_server, vllm_offline"
         )
 
 

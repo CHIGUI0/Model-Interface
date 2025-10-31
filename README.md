@@ -1,6 +1,6 @@
 # Unified Model Interface
 
-Unified interface for multiple LLM providers (OpenAI, vLLM Server, vLLM Offline) with consistent API and automatic batch generation.
+Unified interface for multiple LLM providers (OpenAI, Google, vLLM Server, vLLM Offline) with consistent API and automatic batch generation.
 
 ## Features
 
@@ -17,20 +17,26 @@ conda env create -f environment.yml
 conda activate model_interface
 ```
 
-For OpenAI, set your API key:
+For OpenAI models, set your API key:
 ```bash
 export OPENAI_API_KEY="sk-..."
+```
+
+For Google models, set your credentials:
+```bash
+export GEMINI_API_KEY="..."
 ```
 
 ## Quick Start
 
 ### 1. Create Config
 
-`configs/openai/gpt-4o.yaml`:
+```yaml
+`configs/openai/gpt-4.1-mini.yaml`:
 ```yaml
 model_provider: "openai"
-model_name: "gpt-4o"
-num_workers: 4
+model_name: "gpt-4.1-mini"
+num_workers: 64
 ```
 
 ### 2. Use Model
@@ -39,7 +45,7 @@ num_workers: 4
 from model_factory import create_model
 
 # Create model from config
-model = create_model("configs/openai/gpt-4o.yaml")
+model = create_model("configs/openai/gpt-4.1-mini.yaml")
 
 # Prepare messages (OpenAI format)
 messages_list = [
@@ -60,24 +66,34 @@ responses = model.generate(
 ### OpenAI
 ```yaml
 model_provider: "openai"
-model_name: "gpt-4o"
-num_workers: 4
+model_name: "gpt-4.1-mini"
+num_workers: 64
+```
+
+### Google
+```yaml
+model_provider: "google"
+model_name: "gemini-2.0-flash"
+num_workers: 64
 ```
 
 ### vLLM Server
 ```yaml
 model_provider: "vllm_server"
-model_name: "Qwen/Qwen2-5B-Instruct"
+model_name: "Qwen/Qwen2.5-3B-Instruct"
 api_base: "http://localhost:8000/v1"
-num_workers: 4
+num_workers: 64
 ```
 
-Start server: `python -m vllm.entrypoints.openai.api_server --model <model> --port 8000`
+Start server: `python -m vllm.entrypoints.openai.api_server --model <model> --port 8000` or bash script:
+```bash
+bash server/bash_launch.sh
+```
 
 ### vLLM Offline
 ```yaml
 model_provider: "vllm_offline"
-model_name: "Qwen/Qwen2-5B-Instruct"
+model_name: "Qwen/Qwen2.5-3B-Instruct"
 tensor_parallel_size: 1
 gpu_memory_utilization: 0.9
 dtype: "auto"
@@ -107,3 +123,8 @@ python test.py
 ```
 
 Edit `test.py` to test different providers.
+
+
+## Next Steps
+- Support reasoning models.
+- Support Claude models.
