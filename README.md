@@ -13,8 +13,9 @@ Unified interface for multiple LLM providers (OpenAI, Google, vLLM Server, vLLM 
 ## Installation
 
 ```bash
-conda env create -f environment.yml
+conda create -n model_interface python=3.12 -y
 conda activate model_interface
+bash install.sh 
 ```
 
 For OpenAI models, set your API key:
